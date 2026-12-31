@@ -1,0 +1,83 @@
+/* Keep the Read the Docs navigation and use the PairScaleNet diagram colours. */
+:root {
+  --ink: #193449;
+  --green: #146350;
+  --blue: #245887;
+  --rule: #dbe5e7;
+}
+.wy-nav-side { background: #162e3b; }
+.wy-menu-vertical header, .wy-menu-vertical p.caption {
+  color: #95dfc5;
+  letter-spacing: .09em;
+  font-size: .74rem;
+}
+.wy-menu-vertical a { color: #e6edef; }
+.wy-menu-vertical a:hover { background: #284758; }
+.wy-menu-vertical li.current > a:hover { color: #122a40; }
+.wy-side-nav-search input[type=text] { border: 1px solid #dce9e5; }
+.wy-nav-top { background: #145943; }
+.wy-nav-content { max-width: 1060px; padding: 1.65rem 3.3rem 3.5rem; }
+.wy-nav-content-wrap { background: #f3f7f7; }
+.rst-content { color: #263c49; }
+.rst-content p, .rst-content li { line-height: 1.62; }
+.rst-content a { color: var(--green); }
+.rst-content a:not(.btn):hover { color: var(--blue); text-decoration: underline; }
+.rst-content a.btn { color: #253e4c; }
+.rst-content .btn-neutral { background: #f3f7f7 !important; }
+.rst-content h1, .rst-content h2, .rst-content h3 {
+  color: var(--ink); font-family: Lato, sans-serif; letter-spacing: -.024em;
+}
+.rst-content h1 { font-size: 2.3rem; line-height: 1.14; margin-bottom: 1rem; }
+.rst-content h2 { font-size: 1.48rem; margin-top: 2.1rem; }
+.rst-content h3 { font-size: 1.17rem; margin-top: 1.45rem; }
+.rst-content .intro { font-size: 1.13rem; max-width: 47rem; margin-bottom: 1.05rem; }
+.rst-content .metadata { margin-top: -.25rem; color: var(--green); font-size: .87rem; font-weight: 700; }
+.rst-content .highlight { background: #f5f8fa; }
+.rst-content div[class^=highlight-] {
+  border: 1px solid var(--rule); border-left: 3px solid var(--blue);
+  border-radius: 5px;
+}
+.rst-content .highlight pre { padding: 1.05rem 1.1rem; font-size: .86rem; line-height: 1.56; }
+.rst-content code.literal { color: #145642; background: #f3f7f6; border-color: #dce6e1; overflow-wrap: anywhere; }
+.rst-content .admonition.note { background: #ecf6f2; }
+.rst-content .note .admonition-title { background: var(--green); }
+.rst-content .figure { margin: 1rem auto 1.7rem; }
+.rst-content .figure img { display: block; margin: auto; width: 100%; height: auto; }
+.rst-content .figure .caption { color: #475e6d; line-height: 1.5; margin-top: .55rem; }
+.rst-content table.docutils { width: 100%; border: 1px solid var(--rule); }
+.rst-content table.docutils thead th {
+  background-color: #eaf1f5; color: var(--ink); vertical-align: bottom;
+}
+.rst-content table.docutils td, .rst-content table.docutils th {
+  white-space: normal; padding: .65rem .78rem; line-height: 1.42; border-color: var(--rule);
+}
+.rst-content table.docutils td p { font-size: .92rem; line-height: 1.42; }
+.rst-content .wy-table-responsive table td,.rst-content .wy-table-responsive table th { white-space: normal; }
+.rst-content .quicklinks {
+  display: grid; gap: .85rem; grid-template-columns: repeat(3, minmax(0,1fr));
+  margin: 1.2rem 0 1.6rem;
+}
+.rst-content .quicklinks p {
+  margin: 0; padding: .84rem .95rem; border: 1px solid var(--rule);
+  border-top: 3px solid var(--green); font-size: .92rem; border-radius: 4px;
+}
+.rst-content .quicklinks p:nth-child(2) { border-top-color: var(--blue); }
+.rst-content .quicklinks p:nth-child(3) { border-top-color: #ab762b; }
+.rst-content .quicklinks a { display: block; color: var(--ink); font-weight: bold; font-size: 1rem; }
+.rst-content dl.py dt.sig { overflow-wrap: anywhere; }
+.rst-content a:focus-visible { outline: 3px solid #b97912; outline-offset: 3px; }
+@media (max-width: 980px) {
+  .wy-nav-content { padding: 1.4rem 1.45rem; }
+  .rst-content .quicklinks { grid-template-columns: 1fr; gap: .65rem; }
+  .rst-content h1 { font-size: 1.9rem; }
+}
+@media (max-width: 560px) {
+  .wy-nav-content { padding: 1rem; }
+  .rst-content table.docutils td, .rst-content table.docutils th { padding: .44rem .48rem; }
+  .rst-content .highlight pre { font-size: .79rem; }
+}
+.rst-content .genindextable { table-layout: fixed; overflow-wrap: anywhere; }
+.rst-content .math { overflow-x: auto; overflow-y: hidden; padding: .3rem 0; }
+@media (max-width: 620px) {
+  .rst-content .genindextable td { display: block; width: 100% !important; }
+}

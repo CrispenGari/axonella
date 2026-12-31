@@ -30,11 +30,11 @@ examples = ["numpy>=1.24", "matplotlib>=3.7", "pandas>=2", "tabulate>=0.9", "ipy
 dev = ["pytest>=8", "ruff>=0.9", "build>=1.2", "twine>=6"]
 
 [project.urls]
-Homepage = "https://github.com/CrispenGari/PairScaleNet"
-Repository = "https://github.com/CrispenGari/PairScaleNet"
-Documentation = "https://github.com/CrispenGari/PairScaleNet/blob/main/PYPI.md"
-Issues = "https://github.com/CrispenGari/PairScaleNet/issues"
-Changelog = "https://github.com/CrispenGari/PairScaleNet/blob/main/CHANGELOG.md"
+Homepage = "https://github.com/CrispenGari/axonella"
+Repository = "https://github.com/CrispenGari/axonella"
+Documentation = "https://axonella.readthedocs.io/en/latest/"
+Issues = "https://github.com/CrispenGari/axonella/issues"
+Changelog = "https://github.com/CrispenGari/axonella/blob/main/CHANGELOG.md"
 "Medical weights" = "https://github.com/CrispenGari/PairScaleNet/tree/main/weights"
 
 [tool.setuptools]

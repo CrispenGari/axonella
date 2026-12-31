@@ -1,75 +1,92 @@
-# Publishing Axonella from PairScaleNet
+# Publish Axonella and its documentation
 
-The distribution name and Python import are both `axonella`. Keep the package at the top level of [CrispenGari/PairScaleNet](https://github.com/CrispenGari/PairScaleNet). The repository landing page is [README.md](../README.md). The [package configuration](../pyproject.toml) uses [PYPI.md](../PYPI.md) as the public package description.
+The Python package and documentation live in [CrispenGari/axonella](https://github.com/CrispenGari/axonella). The [PairScaleNet](https://github.com/CrispenGari/PairScaleNet) research repository serves the two registered medical checkpoints. Keep their URLs and bytes stable.
 
-## 1. Prepare the repository
+## What runs automatically
 
-Merge the contents of the supplied `PairScaleNet/` directory into the existing repository root, including the hidden `.github/` folder. Review changes on a branch. Preserve the existing `datasets/`, `architecture/` and `comparison/` directories. In particular, do not create `PairScaleNet/PairScaleNet/`.
+| GitHub event | GitHub Actions | Read the Docs |
+|---|---|---|
+| Pull request | Check the package on Python 3.10–3.12 and build the documentation with warnings treated as errors | Optional preview if enabled |
+| Push to `main` | Run the same checks | Update `latest` through the GitHub integration |
+| Manual run of **Axonella tests** | Also fetch and verify both public checkpoints on Python 3.12 | No change |
+| Stable release tagged `v0.1.0` | Check the tag, docs, models, public downloads and distributions, then submit the wheel and source archive to PyPI | The Git tag supplies the version for `stable` |
 
-The two model files must be ordinary public GitHub files. Use the paths in the [registry](../axonella/static/weights.json). A Git LFS pointer, a renamed folder or a different state dictionary will fail the digest check. Keep released files immutable. For a later training run, add a separate directory and a new named registry entry.
+These are separate services. Creating the tag can update Read the Docs even if the PyPI job fails. Check both dashboards. Creating a tag alone does not start the PyPI release workflow.
 
-Before publication, confirm the rights and attributions for the checkpoints and original datasets. The MIT badge describes the code. Keep local images, Kaggle credentials, virtual environments, build caches and new experiment outputs out of Git.
+## 1. Prepare the checkout
 
-## 2. Build and test locally
+Merge the documentation bundle at the top level of the Axonella checkout, alongside `axonella/`, `tests/` and `weights/`. Review the configuration changes before committing. The root `requirements.txt` mirrors runtime dependencies in `pyproject.toml`. Sphinx uses `docs/requirements.txt` so the documentation build does not install PyTorch.
 
-Use a fresh checkout or a clean build directory. From the repository root with Python 3.10 or newer, run the following commands.
+Run these commands from the repository root in a Python 3.12 environment.
 
 ```bash
-python -m pip install -e ".[dev,examples]"
+python -m pip install -e ".[dev]"
+python -m pip install -r docs/requirements.txt
+python -m sphinx -W --keep-going -b html docs/source docs/build/html
 python -m ruff check axonella tests
 python -m pytest -m "not online"
 python -m build
 python -m twine check --strict dist/*
 ```
 
-The [tests](../tests/) verify the actual checkpoint hashes, class map, preprocessing statistics, head replacement, strict loading, offline operation and cache behaviour. The wheel and source distribution should contain no medical images or `.pt` files. Review the package description before uploading.
+Preview `docs/build/html/index.html`. The docs build is also available as `make html` or `make.bat html` from `docs/`. The package description for PyPI comes from [PYPI.md](../PYPI.md). The [project metadata](../pyproject.toml) points to the expected documentation address. Change that address in both files if the assigned Read the Docs slug is different.
 
-## 3. Confirm public downloads
+## 2. Configure GitHub
 
-After the files are visible on `main`, run the **Axonella tests** workflow with **Run workflow**. Its manual run checks both public URLs with new caches. You can also run the same online tests from a local checkout.
+Enable [GitHub Actions](https://github.com/CrispenGari/axonella/settings/actions) and allow the official GitHub actions and `pypa/gh-action-pypi-publish` used by the included workflows. The workflows pin action revisions. Keep the default repository permissions read-only. The publishing job alone requests an identity token.
 
-```bash
-python -c "import os,pytest; os.environ['AXONELLA_ONLINE']='1'; raise SystemExit(pytest.main(['-m','online']))"
-```
+Create an [environment](https://github.com/CrispenGari/axonella/settings/environments) named `pypi`. If you use deployment rules, allow release **tags** matching `v*`. Required reviewers are optional. Configure a reviewer who can approve your deployments if you enable that rule.
 
-For a 404 response, confirm the branch, capitalisation and exact file paths. For a hash mismatch, compare the bytes to the [training record](../weights/README.md#verify-the-files). Do not disable hash verification.
+Push both workflows and the Read the Docs configuration to `main`. Confirm that **Axonella tests** passes. Run it manually from [Actions](https://github.com/CrispenGari/axonella/actions/workflows/ci.yml) to check both remote weight files before creating the release.
 
-## 4. Configure the first PyPI release
+## 3. Connect Read the Docs
 
-The [release workflow](../.github/workflows/publish.yml) uses [PyPI Trusted Publishing](https://docs.pypi.org/trusted-publishers/creating-a-project-through-oidc/). Create a GitHub Actions environment named `pypi` and apply your preferred release review settings. On [PyPI’s publishing page](https://pypi.org/manage/account/publishing/), add a pending GitHub publisher for a new project.
+Sign in to [Read the Docs](https://app.readthedocs.org/dashboard/) with GitHub and grant its GitHub app access to `CrispenGari/axonella`. Choose **Add project**, select that repository and use the repository configuration file. Set the project slug to `axonella` if available, the default branch to `main` and the language to English. Confirm that `.readthedocs.yaml` already exists at the repository root.
 
-| Field | Value |
+The file selects Ubuntu 24.04, Python 3.12 and `docs/source/conf.py`. The native integration builds and hosts the site. No Read the Docs token is needed in GitHub Actions. Check the first build under **Builds** and verify the GitHub integration if a later push fails to trigger a build.
+
+- Latest branch build — [expected latest URL](https://axonella.readthedocs.io/en/latest/)
+- Most recent stable release — [expected stable URL](https://axonella.readthedocs.io/en/stable/)
+
+The version labelled `stable` follows the highest eligible stable semantic tag. Enable an individual tag under **Versions** if you also want a separate permanent version URL.
+
+## 4. Connect PyPI
+
+Sign in to [PyPI](https://pypi.org/), verify your email and enable two-factor authentication. For a first release, add a pending GitHub publisher under [Publishing](https://pypi.org/manage/account/publishing/). For an existing project you own, use its own Publishing settings.
+
+| Field | Exact value |
 |---|---|
 | PyPI project | `axonella` |
-| Owner | `CrispenGari` |
-| Repository | `PairScaleNet` |
-| Workflow | `publish.yml` |
+| GitHub owner | `CrispenGari` |
+| Repository | `axonella` |
+| Workflow filename | `publish.yml` |
 | Environment | `pypi` |
 
-A pending publisher does not reserve the name. If the project already exists under your account, configure the publisher in its project settings instead. No long-lived PyPI token belongs in the repository.
+Do not enter the entire workflow path. Trusted Publishing uses the identity of the approved GitHub job. No `PYPI_API_TOKEN` or password secret is needed. A pending publisher does not reserve a name.
 
-## 5. Release and verify
+## 5. Release
 
-Review the version in [axonella/__init__.py](../axonella/__init__.py), the [changelog](../CHANGELOG.md) and the badges. When ready, publish a stable GitHub release tagged `v0.1.0` at the reviewed commit. A published stable release triggers the workflow. It checks the version, runs the offline and public download tests, builds both distributions and submits them to PyPI using the `pypi` environment. Normal commits and prereleases do not trigger publication.
-
-After publication, verify from a fresh environment outside the checkout.
+1. Confirm `__version__ = "0.1.0"` in `axonella/__init__.py`. Keep the changelog and displayed versions current.
+2. Open [New release](https://github.com/CrispenGari/axonella/releases/new). Create the tag `v0.1.0` on the tested `main` commit and enter release notes.
+3. Leave **Set as a pre-release** unchecked. Choose **Publish release**. A draft does not publish the package.
+4. Monitor [Publish Axonella to PyPI](https://github.com/CrispenGari/axonella/actions/workflows/publish.yml). Approve the environment deployment if you enabled reviewers.
+5. Check the package on PyPI and the stable build in Read the Docs. In a clean environment outside the repository, run the following verification.
 
 ```bash
 python -m pip install "axonella==0.1.0"
+python -c "import axonella; print(axonella.__version__)"
+python -c "from axonella.vision import PairScaleNetSmall; print(len(PairScaleNetSmall(weight='default').classes))"
 ```
 
-```python
-import torch
-from axonella.vision import PairScaleNetSmall, PairScaleNetLarge
+Expect `0.1.0` and `233`. For a later code release, increase the version in `axonella/__init__.py`, update the changelog, merge your changes and publish a matching tag. Documentation-only changes can go directly through the normal review and merge process.
 
-for cls in (PairScaleNetSmall, PairScaleNetLarge):
-    model = cls(weight="default").eval()
-    assert len(model.classes) == 233
-    with torch.inference_mode():
-        assert model(torch.zeros(1, 3, 224, 224)).shape == (1, 233)
-    print(cls.__name__, model.weight_name)
-```
+## Troubleshooting
 
-## Adding models later
+- **Invalid publisher** — Compare the owner, repository, environment and workflow filename exactly with PyPI. The workflow file must be `publish.yml`.
+- **No docs build** — Confirm the Read the Docs GitHub integration and access to the correct repository. Trigger a manual build if required.
+- **Documentation build fails** — Reproduce it locally with the Sphinx command above and correct the first warning.
+- **Checkpoint verification fails** — Compare both GitHub files with the digests in `axonella/static/weights.json`. Keep the integrity checks enabled.
+- **The release is skipped** — Confirm it was published as a stable release, the tag starts with `v` and the tag names the package version.
+- **A file already exists on PyPI** — Inspect what has already been uploaded. For a corrected distribution, increment the version and publish a new matching release.
 
-Place future image models in `axonella/vision/` and future language models in `axonella/nlp/`. Export public classes through the matching `__init__.py`. Keep task-specific preprocessing with its model. Register downloadable checkpoints with their own input metadata, source URL and checksum. Extend the offline and online tests, update the public examples and increment the package version before the next release.
+[PyPI Trusted Publishing](https://docs.pypi.org/trusted-publishers/creating-a-project-through-oidc/) · [Read the Docs import](https://docs.readthedocs.com/platform/stable/intro/add-project.html) · [Documentation versions](https://docs.readthedocs.com/platform/stable/versions.html) · [GitHub environments](https://docs.github.com/en/actions/how-tos/deploy/configure-and-manage-deployments/manage-environments)

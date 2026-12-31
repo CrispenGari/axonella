@@ -1,13 +1,13 @@
 # Axonella
 
-[![Version](https://img.shields.io/badge/version-0.1.0-146350)](https://github.com/CrispenGari/PairScaleNet/blob/main/CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-0.1.0-146350)](https://github.com/CrispenGari/axonella/blob/main/CHANGELOG.md)
 [![Python](https://img.shields.io/badge/python-3.10%2B-245887)](https://www.python.org/)
 [![PyTorch](https://img.shields.io/badge/PyTorch-2.6%2B-EE4C2C)](https://pytorch.org/)
-[![License](https://img.shields.io/badge/license-MIT-146350)](https://github.com/CrispenGari/PairScaleNet/blob/main/LICENSE)
+[![License](https://img.shields.io/badge/license-MIT-146350)](https://github.com/CrispenGari/axonella/blob/main/LICENSE)
 
 Axonella provides PyTorch models for image classification, feature extraction and transfer learning. Version 0.1.0 includes **PairScaleNet-Small** and **PairScaleNet-Large** with optional pretrained weights for 233 medical image classes.
 
-[GitHub](https://github.com/CrispenGari/PairScaleNet) · [Weight training and evaluation](https://github.com/CrispenGari/PairScaleNet/tree/main/weights) · [Transfer-learning notebook](https://github.com/CrispenGari/PairScaleNet/blob/main/examples/PairScaleNet_Transfer_Learning.ipynb) · [Issues](https://github.com/CrispenGari/PairScaleNet/issues)
+[Documentation](https://axonella.readthedocs.io/en/latest/) · [GitHub](https://github.com/CrispenGari/axonella) · [Weight training and evaluation](https://github.com/CrispenGari/PairScaleNet/tree/main/weights) · [Transfer-learning notebook](https://github.com/CrispenGari/axonella/blob/main/examples/PairScaleNet_Transfer_Learning.ipynb) · [Issues](https://github.com/CrispenGari/axonella/issues)
 
 ## Install
 
@@ -17,7 +17,7 @@ Use Python 3.10 or newer. For GPU support, install the appropriate [PyTorch buil
 python -m pip install axonella
 ```
 
-For the notebook tools, use `python -m pip install "axonella[examples]"`. To work from a checkout, run `python -m pip install -e ".[examples]"` in the PairScaleNet repository root.
+For the notebook tools, use `python -m pip install "axonella[examples]"`. To work from a checkout, run `python -m pip install -e ".[examples]"` in the Axonella repository root.
 
 ## Choose your starting point
 
@@ -69,7 +69,7 @@ The scores express relative model preference within the Atlas label set. They ar
 
 - `forward` expects a floating-point tensor with shape `[batch, 3, 224, 224]`. It returns `[batch, num_classes]`.
 - With named weights, `preprocess` applies EXIF orientation, RGB conversion, Lanczos resizing with black padding, scaling to [0, 1] and the stored channel normalisation. It returns a CPU tensor with shape `[3, 224, 224]`.
-- For a random model without settings, `preprocess` uses a direct bilinear resize and scales RGB values to [0, 1]. Choose a consistent transform for both arms of a controlled comparison. The [example notebook](https://github.com/CrispenGari/PairScaleNet/blob/main/examples/PairScaleNet_Transfer_Learning.ipynb) uses the same Atlas statistics for both.
+- For a random model without settings, `preprocess` uses a direct bilinear resize and scales RGB values to [0, 1]. Choose a consistent transform for both arms of a controlled comparison. The [example notebook](https://github.com/CrispenGari/axonella/blob/main/examples/PairScaleNet_Transfer_Learning.ipynb) uses the same Atlas statistics for both.
 - Supply display-ready images. Convert DICOM or volumetric data using an appropriate modality-specific pipeline first.
 
 ## Extract features
@@ -142,9 +142,9 @@ print(info["mean"], info["std"], info["classes"][:3])
 model = PairScaleNetSmall(weight="default", cache_dir="./checkpoints", progress=False)
 ```
 
-The wheel includes the [weight registry](https://github.com/CrispenGari/PairScaleNet/blob/main/axonella/static/weights.json). It stores the class order, model-specific URLs and SHA-256 digests. The first named request retrieves the selected file from [GitHub](https://github.com/CrispenGari/PairScaleNet/tree/main/weights/PairScaleNet_medical_results/v1_broad_seed42). Later requests verify and reuse the cached file. The default directory is `<torch.hub.get_dir()>/checkpoints/axonella/`. Each cached file is named by its SHA-256 digest.
+The wheel includes the [weight registry](https://github.com/CrispenGari/axonella/blob/main/axonella/static/weights.json). It stores the class order, model-specific URLs and SHA-256 digests. The first named request retrieves the selected file from [GitHub](https://github.com/CrispenGari/PairScaleNet/tree/main/weights/PairScaleNet_medical_results/v1_broad_seed42). Later requests verify and reuse the cached file. The default directory is `<torch.hub.get_dir()>/checkpoints/axonella/`. Each cached file is named by its SHA-256 digest.
 
-If verification fails, inspect the reported cache file and remove only the damaged copy before retrying. Local paths load files you supply directly. Use trusted files and verify their [published digests](https://github.com/CrispenGari/PairScaleNet/tree/main/weights#verify-the-files) yourself.
+If verification fails, inspect the reported cache file and remove only the damaged copy before retrying. Local paths load files you supply directly. Use trusted files and verify their [published digests](https://github.com/CrispenGari/axonella/tree/main/weights#verify-the-files) yourself.
 
 ### Use repository weights offline
 
@@ -177,6 +177,6 @@ model = PairScaleNetLarge(
 
 ## Scope and credit
 
-Axonella currently ships `axonella.vision`. The `axonella.nlp` namespace is reserved for future language models. See the [architecture diagrams](https://github.com/CrispenGari/PairScaleNet/tree/main/weights/architecture) and [research repository](https://github.com/CrispenGari/PairScaleNet) for implementation details.
+Axonella currently ships `axonella.vision`. The `axonella.nlp` namespace is reserved for future language models. See the [architecture diagrams](https://github.com/CrispenGari/axonella/tree/main/weights/architecture) and [research repository](https://github.com/CrispenGari/PairScaleNet) for implementation details.
 
-Developed by **Tinashe Crispen Garidzira**. The package code uses the [MIT licence](https://github.com/CrispenGari/PairScaleNet/blob/main/LICENSE). Cite PairScaleNet, the [Medical Atlas](https://www.kaggle.com/datasets/crispen5gar/pairscalenet-medical-atlas/data) and the [original dataset authors](https://github.com/CrispenGari/PairScaleNet/blob/main/datasets/MedicalAtlas/datasets/v1/ACKNOWLEDGEMENTS.md) as applicable. Review source-specific terms before reuse or redistribution. These models are for research and have not been clinically validated.
+Developed by **Tinashe Crispen Garidzira**. The package code uses the [MIT licence](https://github.com/CrispenGari/axonella/blob/main/LICENSE). Cite PairScaleNet, the [Medical Atlas](https://www.kaggle.com/datasets/crispen5gar/pairscalenet-medical-atlas/data) and the [original dataset authors](https://github.com/CrispenGari/PairScaleNet/blob/main/datasets/MedicalAtlas/datasets/v1/ACKNOWLEDGEMENTS.md) as applicable. Review source-specific terms before reuse or redistribution. These models are for research and have not been clinically validated.
