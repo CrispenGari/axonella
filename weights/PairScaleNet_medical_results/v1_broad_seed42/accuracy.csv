@@ -1,0 +1,3 @@
+Model,Epoch,Train accuracy (%),Val accuracy (%),Test images,Test accuracy (%)
+PairScaleNet-Small,17,70.77173155817013,68.7291154927084,27131,69.22339758947331
+PairScaleNet-Large,11,70.1392190903763,68.49897098851491,27131,68.77004164977332

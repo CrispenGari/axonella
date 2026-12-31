@@ -1,0 +1,8 @@
+include PYPI.md LICENSE CHANGELOG.md
+recursive-include axonella/static *.json
+prune weights
+prune comparison
+prune datasets
+prune examples
+prune tests
+global-exclude *.pt *.pth *.ipynb *.npz *.pyc

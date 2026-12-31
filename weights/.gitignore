@@ -1,0 +1,7 @@
+/runs/
+/MedicalAtlas/
+/External2/
+.ipynb_checkpoints/
+!PairScaleNet_medical_results/
+!PairScaleNet_medical_results/**/
+!PairScaleNet_medical_results/**/*.pt

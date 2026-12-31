@@ -1,0 +1,59 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "axonella"
+dynamic = ["version"]
+description = "PyTorch models for image classification and transfer learning with PairScaleNet medical weights."
+readme = "PYPI.md"
+authors = [{ name = "Tinashe Crispen Garidzira" }]
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+dependencies = ["torch>=2.6", "Pillow>=10"]
+keywords = ["axonella", "pairscalenet", "pytorch", "computer vision", "transfer learning"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Operating System :: OS Independent",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence"
+]
+
+[project.optional-dependencies]
+examples = ["numpy>=1.24", "matplotlib>=3.7", "pandas>=2", "tabulate>=0.9", "ipykernel>=6", "jupyterlab>=4"]
+dev = ["pytest>=8", "ruff>=0.9", "build>=1.2", "twine>=6"]
+
+[project.urls]
+Homepage = "https://github.com/CrispenGari/PairScaleNet"
+Repository = "https://github.com/CrispenGari/PairScaleNet"
+Documentation = "https://github.com/CrispenGari/PairScaleNet/blob/main/PYPI.md"
+Issues = "https://github.com/CrispenGari/PairScaleNet/issues"
+Changelog = "https://github.com/CrispenGari/PairScaleNet/blob/main/CHANGELOG.md"
+"Medical weights" = "https://github.com/CrispenGari/PairScaleNet/tree/main/weights"
+
+[tool.setuptools]
+include-package-data = false
+
+[tool.setuptools.dynamic]
+version = {attr = "axonella.__version__"}
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["axonella", "axonella.*"]
+exclude = ["axonella.tests*"]
+namespaces = false
+
+[tool.setuptools.package-data]
+axonella = ["static/*.json"]
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I"]
