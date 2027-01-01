@@ -1,0 +1,25 @@
+Model,Seed,File,Label,Prediction,Malignant score,Correct,Flat map
+PairScaleNet-Small,7,case017.png,Benign,Benign,0.390972375869751,True,False
+PairScaleNet-Small,7,case018.png,Benign,Benign,0.49685919284820557,True,False
+PairScaleNet-Small,7,case011.png,Malignant,Malignant,0.5935040712356567,True,False
+PairScaleNet-Small,7,case026.png,Malignant,Benign,0.4009276032447815,False,False
+PairScaleNet-Large,7,case017.png,Benign,Benign,0.28215447068214417,True,False
+PairScaleNet-Large,7,case018.png,Benign,Benign,0.4867987632751465,True,False
+PairScaleNet-Large,7,case011.png,Malignant,Malignant,0.7234225273132324,True,False
+PairScaleNet-Large,7,case026.png,Malignant,Benign,0.4288277328014374,False,False
+PairScaleNet-Small,23,case017.png,Benign,Benign,0.3503645062446594,True,False
+PairScaleNet-Small,23,case018.png,Benign,Malignant,0.5175316333770752,False,False
+PairScaleNet-Small,23,case011.png,Malignant,Malignant,0.574518620967865,True,False
+PairScaleNet-Small,23,case026.png,Malignant,Benign,0.35938018560409546,False,False
+PairScaleNet-Large,23,case017.png,Benign,Benign,0.34552085399627686,True,False
+PairScaleNet-Large,23,case018.png,Benign,Benign,0.4996449947357178,True,False
+PairScaleNet-Large,23,case011.png,Malignant,Malignant,0.5924253463745117,True,False
+PairScaleNet-Large,23,case026.png,Malignant,Benign,0.3815758526325226,False,False
+PairScaleNet-Small,42,case017.png,Benign,Benign,0.34252485632896423,True,False
+PairScaleNet-Small,42,case018.png,Benign,Malignant,0.523142397403717,False,False
+PairScaleNet-Small,42,case011.png,Malignant,Malignant,0.5623575448989868,True,False
+PairScaleNet-Small,42,case026.png,Malignant,Benign,0.41256749629974365,False,False
+PairScaleNet-Large,42,case017.png,Benign,Benign,0.28148236870765686,True,False
+PairScaleNet-Large,42,case018.png,Benign,Malignant,0.6278555989265442,False,False
+PairScaleNet-Large,42,case011.png,Malignant,Malignant,0.6051172018051147,True,False
+PairScaleNet-Large,42,case026.png,Malignant,Benign,0.2697705030441284,False,False

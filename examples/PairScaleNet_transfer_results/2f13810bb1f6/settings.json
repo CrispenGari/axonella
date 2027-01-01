@@ -1,0 +1,65 @@
+{
+  "dataset": "rabeasaleh2/breast-lesions-usg",
+  "workbook_sha256": "89a8874496a6f1f93960390b963f7369b90f7e72ee08a738f2d17e37f5eff8bf",
+  "manifest_sha256": "d1fddf3979a3236c564e48c19b201af0471b9abc5bb037c84f1c8b6136c70f06",
+  "classes": [
+    "Benign",
+    "Malignant"
+  ],
+  "output_dim": 1,
+  "input_size": 224,
+  "resize": "pad",
+  "split_seed": 2026,
+  "seeds": [
+    7,
+    23,
+    42
+  ],
+  "conditions": [
+    "Medical",
+    "Scratch"
+  ],
+  "epochs": 100,
+  "batch_size": 8,
+  "optimizer": "AdamW defaults",
+  "threshold": 0.5,
+  "loss": "WeightedBCEWithLogitsLoss",
+  "weights": [
+    0.8152173757553101,
+    1.2931034564971924
+  ],
+  "selection": "min validation loss",
+  "mean": [
+    0.47537705302238464,
+    0.4015773832798004,
+    0.45568013191223145
+  ],
+  "std": [
+    0.33413371443748474,
+    0.3034965395927429,
+    0.31754153966903687
+  ],
+  "train_transform": "Compose(\n    RandomAffine(degrees=[-5.0, 5.0], translate=(0.02, 0.02), scale=(0.95, 1.05), interpolation=bilinear)\n    RandomApply(\n    p=0.5\n    ColorJitter(brightness=(0.9, 1.1), contrast=(0.9, 1.1), saturation=None, hue=None)\n)\n    ToTensor()\n    Normalize(mean=[0.47537705302238464, 0.4015773832798004, 0.45568013191223145], std=[0.33413371443748474, 0.3034965395927429, 0.31754153966903687])\n)",
+  "pretraining": {
+    "pairscalenet_small": "0d2231d82367a11a7e731cbe1f1fe228f497bcd64604c011838dcd87db030f82",
+    "pairscalenet_large": "c07aa5819c62ef7ac70ca0fb2ee8a903a05e76f4289b70282e9a47449aa0b24f"
+  },
+  "device": "NVIDIA RTX 3000 Ada Generation Laptop GPU",
+  "threads": 2,
+  "python": "3.14.0",
+  "packages": {
+    "axonella": "0.1.0",
+    "kaggle": "2.2.6",
+    "numpy": "2.4.6",
+    "pandas": "2.3.3",
+    "openpyxl": "3.1.5",
+    "matplotlib": "3.10.8",
+    "tabulate": "0.10.0",
+    "scikit-learn": "1.8.0",
+    "ptflops": "0.7.5",
+    "torchvision": "0.24.0+cu126",
+    "torch": "2.9.0+cu126",
+    "Pillow": "11.3.0"
+  },
+  "protocol": "BrEaST-v1"
+}

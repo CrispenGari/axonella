@@ -1,0 +1,3 @@
+Model,parameters,trainable,frozen,macs,flops,state_mib
+PairScaleNet-Small,427793,427793,0,56665217,113330434,1.6632270812988281
+PairScaleNet-Large,1797353,1797353,0,205102465,410204930,6.930744171142578

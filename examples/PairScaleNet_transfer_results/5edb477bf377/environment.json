@@ -1,0 +1,7 @@
+{
+  "os": "Windows",
+  "cpu": "Intel64 Family 6 Model 186 Stepping 2, GenuineIntel",
+  "device": "NVIDIA RTX 3000 Ada Generation Laptop GPU",
+  "torch_threads": 2,
+  "cuda_build": "12.6"
+}
